@@ -1,0 +1,6 @@
+{
+  "name": "Mwangaza ZNZ",
+  "description": "Programu ya Mwangaza ZNZ ya kugeuza maandishi kuwa video yenye sauti na hisia mbalimbali.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

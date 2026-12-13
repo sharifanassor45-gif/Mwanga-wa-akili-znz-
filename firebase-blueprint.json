@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and credit wallet for Mwangaza ZNZ.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "dailyFreeRemaining": {
+          "type": "integer"
+        },
+        "lastDailyResetDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "bonusCredits": {
+          "type": "integer"
+        },
+        "minuteWindowStartMs": {
+          "type": "integer"
+        },
+        "minuteCreditsUsed": {
+          "type": "integer"
+        },
+        "activePlan": {
+          "type": "string",
+          "enum": ["free", "weekly", "monthly"]
+        },
+        "planExpiresAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "dailyFreeRemaining",
+        "lastDailyResetDate",
+        "bonusCredits",
+        "minuteWindowStartMs",
+        "minuteCreditsUsed",
+        "activePlan",
+        "planExpiresAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CreditTransaction": {
+      "title": "CreditTransaction",
+      "description": "Ledger entry for credit usage, daily free grants, packages, and top-ups.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["daily_reset", "video_spend", "plan_weekly", "plan_monthly", "topup"]
+        },
+        "amount": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "type", "amount", "description", "createdAt"]
+    },
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "Metadata for a generated Mwangaza ZNZ text-to-video project owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "scriptText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "emotion": {
+          "type": "string",
+          "enum": ["furaha", "huzuni", "hamasa", "upole", "mshtuko", "simulizi"]
+        },
+        "voiceName": {
+          "type": "string",
+          "enum": ["Kore", "Puck", "Charon", "Fenrir", "Zephyr"]
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["9:16", "16:9", "1:1"]
+        },
+        "quality": {
+          "type": "string",
+          "enum": ["360p", "720p"]
+        },
+        "creditsUsed": {
+          "type": "integer"
+        },
+        "imageCount": {
+          "type": "integer"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "scriptText",
+        "emotion",
+        "voiceName",
+        "aspectRatio",
+        "quality",
+        "creditsUsed",
+        "imageCount",
+        "durationSec",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profiles and credit wallets, strictly private to the owning user."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/CreditTransaction" },
+      "description": "Credit history transactions owned by the user."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoProject" },
+      "description": "User-created video metadata records owned by ownerId."
+    }
+  }
+}
